@@ -41,4 +41,27 @@ public class Workout {
     public String toString() {
         return date + " " + exercise + " " + sets + "x" + reps + " @ " + weight + " lb";
     }
+
+    // Turns this workout into one line of text for the save file.
+// Example output: 2026-11-06,Bench,3,10,135.0
+    public String toCsv() {
+        return date + "," + exercise + "," + sets + "," + reps + "," + weight;
+    }
+
+    // Turns one line from the save file back into a Workout.
+// static = you call it on the class, not on an object: Workout.fromCsv(line)
+// (makes sense, since you don't have a Workout yet; you're building one)
+    public static Workout fromCsv(String line) {
+        String[] parts = line.split(",");
+
+        LocalDate date = LocalDate.parse(parts[0]);
+        int sets = Integer.parseInt(parts[2]);
+        int reps = Integer.parseInt(parts[3]);
+        double weight = Double.parseDouble(parts[4]);
+        String exercise = parts[1];
+
+        Workout addedWorkout = new Workout(exercise, sets, reps, weight, date);
+
+        return  addedWorkout;
+    }
 }
